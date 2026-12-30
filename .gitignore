@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+outputs/
+.gradio/
+.pytest_cache/
+*.pyo
+.DS_Store
+venv/
+.env
