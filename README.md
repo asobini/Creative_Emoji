@@ -117,7 +117,7 @@ emoji-fusion-sticker/
 
 1. **Validate** (`src/validation.py`) — check file type, count (1–3), and that the shorter side is at least 80 px.
 2. **Preprocess** (`src/preprocess.py`) — center-crop to 1:1 and downscale if the square is larger than 512 px.
-3. **Diffuse** (`src/diffusion.py`) — fit every input to 512×512 and blend with equal weights that sum to 1. A single image is only prepared and resized.
+3. **Diffuse** (`src/diffusion.py`) — fit every input to 512×512 and fuse the visible elements. Unique parts stay close to their source image, and overlapping regions are feathered so the joins blend smoothly. A single image is only prepared and resized.
 4. **Stylize** (`src/stylize.py`) — `apply_pastel()` grades colors, then `apply_die_cut()` extracts a foreground mask, draws a white border, and composites a soft shadow.
 
 Blend weights are configurable through `diffuse(images, weights=[...])`. The default is equal weights.

@@ -105,8 +105,8 @@ def build_ui() -> gr.Blocks:
             # Emoji Fusion Sticker
             Upload 1–3 images. The shorter side must be at least 80 px.
             Non-square images are center-cropped to 1:1, and oversized images
-            are scaled down automatically. The app blends them into one pastel,
-            die-cut sticker PNG with a white border and transparent background.
+            are scaled down automatically. The app fuses their visible elements
+            with soft, gradual joins into one pastel die-cut sticker PNG.
 
             Optional **Qwen AI Enhancement** loads
             `qwen/qwen-image-2.1-turbo` from

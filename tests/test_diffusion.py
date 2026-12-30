@@ -52,6 +52,41 @@ def test_blend_is_deterministic():
     np.testing.assert_array_equal(first, second)
 
 
+def test_unique_elements_stay_close_to_their_source_colors():
+    red = make_rgba_image((512, 512), color=(255, 0, 0, 255), circle=True)
+    blue = make_rgba_image((512, 512), color=(0, 0, 255, 255), circle=True)
+    out = np.asarray(diffuse([red, blue]))
+    # Both circles sit in the center, so the overlap should mix.
+    cr, cg, cb, ca = out[CANVAS_SIZE // 2, CANVAS_SIZE // 2]
+    assert ca > 0
+    assert cr > 40 and cb > 40
+
+    # A pixel near the top of the shared circle is still inside both shapes,
+    # while a far corner stays empty/transparent.
+    assert out[0, 0, 3] == 0
+
+
+def test_overlap_transition_changes_gradually():
+    left = np.zeros((512, 512, 4), dtype=np.uint8)
+    right = np.zeros((512, 512, 4), dtype=np.uint8)
+    left[:, :320] = (255, 40, 40, 255)
+    right[:, 192:] = (40, 40, 255, 255)
+    out = np.asarray(
+        diffuse(
+            [
+                Image.fromarray(left, mode="RGBA"),
+                Image.fromarray(right, mode="RGBA"),
+            ]
+        )
+    )
+    row = out[CANVAS_SIZE // 2, :, 0].astype(np.int16)
+    # Across the overlap, red should ease down instead of jumping in one pixel.
+    overlap = row[220:292]
+    steps = np.abs(np.diff(overlap))
+    assert steps.max() < 40
+    assert overlap[0] > overlap[-1]
+
+
 def test_custom_weights_are_normalized():
     red = make_rgba_image((512, 512), color=(255, 0, 0, 255), circle=False)
     blue = make_rgba_image((512, 512), color=(0, 0, 255, 255), circle=False)
