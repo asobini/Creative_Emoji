@@ -1,3 +1,14 @@
+---
+title: Emoji Fusion Sticker
+emoji: 😀
+colorFrom: yellow
+colorTo: pink
+sdk: gradio
+app_file: app.py
+python_version: "3.12"
+short_description: Merge up to three emoji images into one sticker.
+---
+
 # Emoji Fusion Sticker
 
 A small local web app that accepts up to three emoji images and turns them into a single pastel, die-cut sticker PNG.
